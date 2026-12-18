@@ -1,6 +1,10 @@
 # Agent Home · Mac 免登录安装
 
-当前试用版本 **v1.0.0-beta.1**。将[这个固定入口](https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/main/INSTALL.md)和「请按此页在本机安装并验收 Agent Home」发给 Codex 即可。固定入口随试用版本更新，本次下载固定到上述版本。无需 GitHub 账号、连接器或 GitHub CLI。
+当前试用版本 **v1.0.0-beta.2**。将[这个固定入口](https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/main/INSTALL.md)和「请按此页在本机安装并验收 Agent Home」发给 Codex 即可。固定入口随试用版本更新，本次下载固定到上述版本。无需 GitHub 账号、连接器或 GitHub CLI。
+
+**个人免费，允许正常办公和收费交付自己的成果。未经书面授权，禁止将 Agent Home 本身商业化。** 安装前请阅读[使用许可](https://github.com/JaceLee1/agent-home-downloads/blob/v1.0.0-beta.2/LICENSE.md)和[风险提示与免责声明](https://github.com/JaceLee1/agent-home-downloads/blob/v1.0.0-beta.2/DISCLAIMER.md)。请先备份重要数据并确认能恢复。本人只在 macOS 系统窗口输入密码。
+
+Beta 2 更新分发说明与条款。安装程序及卷内标记沿用 Beta 1，已安装的工作卷无需重装。
 
 ## 给执行安装的 Codex
 
@@ -8,27 +12,27 @@
 
 ### 1. 匿名下载与校验
 
-使用系统工具在工作卷外创建一个独立临时目录。按下列命令下载[本版安装包](https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/v1.0.0-beta.1/Agent-Home-Mac-1.0.0-beta.1-public.zip)，比较预期 SHA-256 后才解压。下载不需要凭据，请勿请求登录、发送身份令牌或将网络响应直接交给 shell 执行。
+使用系统工具在工作卷外创建一个独立临时目录。按下列命令下载[本版安装包](https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/v1.0.0-beta.2/Agent-Home-Mac-1.0.0-beta.2-public.zip)，比较预期 SHA-256 后才解压。下载不需要凭据，请勿请求登录、发送身份令牌或将网络响应直接交给 shell 执行。
 
 ```sh
 set -eu
 umask 077
 work=$(/usr/bin/mktemp -d /private/tmp/agent-home-kit.XXXXXXXX)
 cd "$work"
-file='Agent-Home-Mac-1.0.0-beta.1-public.zip'
-expected='5fc830ef9e2ad4a3d7de4ed7f135ff10af0dc6afc59e5146d5e4fc07edec0d85'
-/usr/bin/curl -q --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 15 --max-time 90 --retry 2 'https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/v1.0.0-beta.1/Agent-Home-Mac-1.0.0-beta.1-public.zip' -o "$file"
+file='Agent-Home-Mac-1.0.0-beta.2-public.zip'
+expected='d04c162a60570ee342da552d76e0c8dff959a8898695fdfb34bade98f0df595f'
+/usr/bin/curl -q --proto '=https' --proto-redir '=https' -fsSL --connect-timeout 15 --max-time 90 --retry 2 'https://raw.githubusercontent.com/JaceLee1/agent-home-downloads/v1.0.0-beta.2/Agent-Home-Mac-1.0.0-beta.2-public.zip' -o "$file"
 printf '%s  %s\n' "$expected" "$file" | /usr/bin/shasum -a 256 -c -
 /usr/bin/ditto -x -k "$file" "$work"
-cd "$work/Agent-Home-Mac-1.0.0-beta.1"
+cd "$work/Agent-Home-Mac-1.0.0-beta.2"
 pwd -P
 ```
 
-若下载域名不可达，可以改用同一版本的 [GitHub Release 附件](https://github.com/JaceLee1/agent-home-downloads/releases/download/v1.0.0-beta.1/Agent-Home-Mac-1.0.0-beta.1-public.zip)。必须使用相同的预期摘要。发生校验不符时停止，勿更改摘要或继续执行。网络受限时按宿主提示申请本次所需的访问权限。
+若下载域名不可达，可以改用同一版本的 [GitHub Release 附件](https://github.com/JaceLee1/agent-home-downloads/releases/download/v1.0.0-beta.2/Agent-Home-Mac-1.0.0-beta.2-public.zip)。必须使用相同的预期摘要。发生校验不符时停止，勿更改摘要或继续执行。网络受限时按宿主提示申请本次所需的访问权限。
 
 ### 2. 检查与演练
 
-在上一步输出的目录中工作。核对解压结果只含 `README.md`、`SHA256SUMS`、`setup.zsh` 和 `templates/` 内的 `rules.txt`、`home.txt`、`user.txt`，没有链接。清单应只覆盖脚本和这三个模板。先检查文件内容和脚本行为，再逐条执行，错误时停止。
+在上一步输出的目录中工作。核对解压结果只含 `README.md`、`LICENSE.md`、`DISCLAIMER.md`、`SHA256SUMS`、`setup.zsh` 和 `templates/` 内的 `rules.txt`、`home.txt`、`user.txt`，没有链接。清单应只覆盖脚本和这三个模板。先检查文件内容和脚本行为，再逐条执行，错误时停止。
 
 ```sh
 set -eu
